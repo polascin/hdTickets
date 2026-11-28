@@ -86,13 +86,13 @@ export function customerDashboard() {
       this.lastUpdate = new Date();
     },
 
-    handleRefreshError(error) {
+    handleRefreshError() {
       this.retryCount++;
       if (this.retryCount <= this.maxRetries) {
         this.errorMessage = `Update failed (${this.retryCount}/${this.maxRetries}). Retrying...`;
         setTimeout(() => this.refreshData(), 5000);
       } else {
-        this.errorMessage = error.message || 'Failed to update dashboard data. Please refresh the page.';
+        this.errorMessage = 'Failed to update dashboard data. Please refresh the page.';
       }
     },
 
